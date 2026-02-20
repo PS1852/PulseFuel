@@ -22,7 +22,7 @@ function App() {
   };
 
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/PulseFuel">
       <div className="min-h-screen flex flex-col">
         <Navbar cartCount={cart.totalItems} onCartClick={() => setCartOpen(true)} />
 
