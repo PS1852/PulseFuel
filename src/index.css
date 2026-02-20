@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+/* Custom theme using Tailwind v4 CSS-based config */
+@theme {
+  --color-pulse-dark: #0f172a;
+  --color-pulse-accent: #10b981;
+  --color-pulse-light: #f8fafc;
+  --color-pulse-card: rgba(30, 41, 59, 0.7);
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-spin-slow: spin 12s linear infinite;
+  --animate-pulse-glow: pulseGlow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-slide-up: slideUp 0.6s ease-out forwards;
+  --animate-fade-in: fadeIn 0.5s ease-out forwards;
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+
+  @keyframes pulseGlow {
+
+    0%,
+    100% {
+      opacity: 1;
+      filter: drop-shadow(0 0 15px rgba(16, 185, 129, 0.5));
+    }
+
+    50% {
+      opacity: 0.7;
+      filter: drop-shadow(0 0 5px rgba(16, 185, 129, 0.2));
+    }
+  }
+
+  @keyframes slideUp {
+    0% {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    0% {
+      opacity: 0;
+    }
+
+    100% {
+      opacity: 1;
+    }
+  }
+}
+
+/* Base styles */
+@layer base {
+  body {
+    background-color: var(--color-pulse-dark);
+    color: #cbd5e1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  ::selection {
+    background-color: var(--color-pulse-accent);
+    color: white;
+  }
+}
+
+/* Utility classes */
+@utility glass {
+  background: rgba(30, 41, 59, 0.5);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+@utility text-gradient {
+  background: linear-gradient(to right, #10b981, #6ee7b7);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Custom CSS animations */
+.flavor-transition {
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bottle-showcase {
+  filter: drop-shadow(0 20px 30px rgba(16, 185, 129, 0.3));
+  transition: filter 0.3s ease;
+}
+
+.bottle-showcase:hover {
+  filter: drop-shadow(0 20px 40px rgba(16, 185, 129, 0.6));
+}
+
+html {
+  scroll-behavior: smooth;
+}
